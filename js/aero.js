@@ -14,8 +14,16 @@
   let height = 0;
   let flowTime = 0;
 
+  const carFrame = stage.querySelector(".rb-car-frame");
+  const CAR_DRAWN_WIDTH = 500;
+
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
+    if (carFrame) {
+      // Same footprint the old car had: 86% of the stage, capped at 44rem.
+      const target = Math.min(rect.width * 0.86, 44 * 16);
+      carFrame.style.setProperty("--car-scale", (target / CAR_DRAWN_WIDTH).toFixed(4));
+    }
     const scale = window.devicePixelRatio || 1;
     width = rect.width;
     height = rect.height;
